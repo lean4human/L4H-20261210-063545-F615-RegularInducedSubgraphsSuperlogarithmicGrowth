@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $f(n)$ be the largest integer $k$ such that every graph on $n$ vertices contains a regular induced subgraph on at least $k$ vertices.",
+      "id": "guaranteed-order",
+      "lean_fragment": "∀ n : ℕ, N ≤ n →\n        ∀ G : SimpleGraph (Fin n),\n          ∃ (S : Finset (Fin n)) (d : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following limit hold?\n$$\n\\lim_{n\\to\\infty}\\frac{f(n)}{\\log n}=+\\infty\n$$",
+      "id": "positive-infinite-limit",
+      "lean_fragment": "∀ C : ℝ, 0 < C →\n    ∃ N : ℕ, 2 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every real $C>0$, does there exist an integer $N\\ge 2$ such that for every integer $n\\ge N$ and every graph $G$ on $n$ vertices",
+      "id": "uniform-tail",
+      "lean_fragment": "∀ C : ℝ, 0 < C →\n    ∃ N : ℕ, 2 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        ∀ G : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and undirected. The induced subgraph $G[S]$ retains all edges of $G$ with both endpoints in $S$. It is regular if every vertex in $S$ has the same number of neighbors in $S$. This common degree may be zero.",
+      "id": "induced-regularity",
+      "lean_fragment": "∃ (S : Finset (Fin n)) (d : ℕ),\n            C * Real.log (n : ℝ) < (S.card : ℝ) ∧\n              ∀ v ∈ S, (S.filter fun w => G.Adj v w).card = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a subset $S\\subseteq V(G)$ for which $G[S]$ is regular and $|S|>C\\log n$?",
+      "id": "strict-order-bound",
+      "lean_fragment": "C * Real.log (n : ℝ) < (S.card : ℝ) ∧\n              ∀ v ∈ S, (S.filter fun w => G.Adj v w).card = d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ba18b990fd10b0ff6deadc5257aab238bff9c362",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the affirmative limit as a uniform eventual threshold over every graph of each sufficiently large order. It spells out induced regularity through internal neighbor counts.",
+      "credit": "Dyson and McKay credit the question to Paul Erdős, S. Fajtlowicz and W. Staton in §1 of arXiv:2604.08215v3. That version lists Q1 as open and proves the quadratic lower bound for the at-least-order Ramsey parameter in Theorem 1.1.",
+      "motivation": "Diagonal Ramsey theory guarantees a clique or an independent set of logarithmic order. Q1 asks whether regular induced subgraphs of any common degree always give an asymptotically larger guarantee.",
+      "statement": "For every positive integer $n$, let $f(n)$ be the largest integer $k$ such that every graph on $n$ vertices contains a regular induced subgraph on at least $k$ vertices. Does the following limit hold?\n$$\n\\lim_{n\\to\\infty}\\frac{f(n)}{\\log n}=+\\infty\n$$\n\nEquivalently, for every real $C>0$, does there exist an integer $N\\ge 2$ such that for every integer $n\\ge N$ and every graph $G$ on $n$ vertices, there is a subset $S\\subseteq V(G)$ for which $G[S]$ is regular and $|S|>C\\log n$?",
+      "title": "Superlogarithmic order of regular induced subgraphs (Dyson–McKay Q1)"
+    },
+    "zh": {
+      "contribution": "Lean 将肯定方向写成对每个正实数阈值都成立的最终下界，并用所选顶点集内部的邻点数定义诱导子图正则性。",
+      "credit": "Dyson 与 McKay 在 arXiv:2604.08215v3 第 1 节将提问归于 Paul Erdős、S. Fajtlowicz 和 W. Staton。该版明确把 Q1 列为开放问题，并在定理 1.1 证明至少阶 Ramsey 参数的二次下界。",
+      "motivation": "对角 Ramsey 理论保证有对数阶的团或独立集。Q1 追问允许任意共同度数后，能保证的正则诱导子图顶点数是否最终超过对数尺度的每个固定倍数。",
+      "statement": "对每个正整数 $n$，记 $f(n)$ 为使得每个 $n$ 顶点图都含有至少 $k$ 个顶点的正则诱导子图的最大整数 $k$。下列极限是否成立？\n$$\n\\lim_{n\\to\\infty}\\frac{f(n)}{\\log n}=+\\infty\n$$\n\n等价地，是否对每个实数 $C>0$，都存在整数 $N\\ge 2$，使得对每个整数 $n\\ge N$ 及每个有 $n$ 个顶点的图 $G$，都存在顶点子集 $S\\subseteq V(G)$，使得 $G[S]$ 正则且 $|S|>C\\log n$？",
+      "title": "正则诱导子图顶点数的超对数增长（Dyson–McKay 问题 Q1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063545-F615-RegularInducedSubgraphsSuperlogarithmicGrowth",
+  "review_scope": {
+    "boundary_cases": "The tail starts at N at least 2 and includes n = N. Degree zero and disconnected induced subgraphs are permitted. The size inequality excludes equality and the empty set.",
+    "correspondence": {
+      "conclusion": "Each positive real C admits a common cutoff after which every graph of every order n has a regular induced vertex set with cardinality strictly above C log n.",
+      "correspondence": "For n at least 2, the ratio exceeds C exactly when f(n) exceeds C log n. The finite integer guarantee converts this to the existence of an induced witness in each graph after relabeling by Fin n.",
+      "definitions": "The persistent Ramsey threshold makes f(n) the largest guaranteed regular induced order at fixed n. Fin n, Finset and internal adjacency counts represent the graph, selected vertex set and common degree.",
+      "hypotheses": "The input graph is finite, simple and undirected. The limit expansion uses C positive and a natural cutoff at least 2, ensuring that the natural logarithm of any order in the tail is positive.",
+      "reviewer": "site-review-qN82QvUjzqp4WIu-TnkkFbZbCyVN3Ba4foyzkKpaMms",
+      "scope": "The frozen proposition is the affirmative assertion of §1 Q1. Q2 compares with t(n), Q3 and Q4 concern exact-order thresholds, and §4 studies a special class at prime exact orders.",
+      "source_statement": "Dyson and McKay, arXiv:2604.08215v3, §1, pp. 1–2. Page 1 defines f(n) through the at-least-order threshold and p. 2 asks Q1 about its ratio to log n."
+    },
+    "dependencies": "The correspondence uses persistence of the at-least-order guarantee under enlarging the ambient graph, relabeling invariance and positivity of the real natural logarithm. The target imports Mathlib.",
+    "domains": "C is real, N and n are natural, G is a simple undirected graph on Fin n, S is a finite subset of Fin n, and d is a natural common degree.",
+    "nonvacuity": "The positive C range is unbounded, each tail contains every sufficiently large natural, and simple graphs exist on each such order. The positive threshold imposes a genuine size requirement.",
+    "preparer": "site-publication-ba18b990fd10b0ff6deadc5257aab238bff9c362",
+    "reviewer": "site-review-qN82QvUjzqp4WIu-TnkkFbZbCyVN3Ba4foyzkKpaMms",
+    "source_sha256": "52f40b02ddcb2aefe92b6d53f02a83e356dc8b2a3e2a1400b954635bf10c212c",
+    "target_digest": "d86e5de4cbf99a458e32896ba5eafb0084f3c101fb91c2be4872f1a4255ae674"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "S. Fajtlowicz",
+      "W. Staton"
+    ],
+    "locator": "§1, Question Q1, printed and PDF p. 2. The definition of $f(n)$ and the attribution to Erdős, Fajtlowicz and Staton are on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Dyson and McKay attribute the question to Paul Erdős, S. Fajtlowicz and W. Staton, citing references 6–8. Dyson and McKay's Theorem 1.1 gives a quadratic lower bound for $N_{\\ge k}$, which bounds $f(n)$ from above.",
+    "revision": "ba18b990fd10b0ff6deadc5257aab238bff9c362",
+    "sha256": "52f40b02ddcb2aefe92b6d53f02a83e356dc8b2a3e2a1400b954635bf10c212c"
+  },
+  "source_digest": "52f40b02ddcb2aefe92b6d53f02a83e356dc8b2a3e2a1400b954635bf10c212c",
+  "sources": {
+    "README.md": {
+      "sha256": "52f40b02ddcb2aefe92b6d53f02a83e356dc8b2a3e2a1400b954635bf10c212c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Classical in\n/-- The affirmative assertion in Question Q1 of Dyson and McKay. -/\ndef wishpool_target_prop : Prop :=\n  ∀ C : ℝ, 0 < C →\n    ∃ N : ℕ, 2 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        ∀ G : SimpleGraph (Fin n),\n          ∃ (S : Finset (Fin n)) (d : ℕ),\n            C * Real.log (n : ℝ) < (S.card : ℝ) ∧\n              ∀ v ∈ S, (S.filter fun w => G.Adj v w).card = d\n",
+    "state": "preparing",
+    "target_digest": "d86e5de4cbf99a458e32896ba5eafb0084f3c101fb91c2be4872f1a4255ae674"
+  },
+  "target_id": "proposition"
+}

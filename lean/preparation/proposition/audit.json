@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For each positive n a singleton gives the guarantee k = 1 and every candidate guaranteed order is at most n. The limit requires only n at least 2.",
+      "clause": "guaranteed-order",
+      "conclusion": "At a fixed n the maximum guarantee is an integer. A real threshold is beaten in every graph exactly when f(n) beats it, since each graph can supply its own witness.",
+      "definitions": "On p. 1, f(n) is the maximum k with n at least N_{≥k}. This equals the largest integer k for which every n-vertex graph has a regular induced subgraph of order at least k.",
+      "dependencies": "The paper uses Ramsey’s theorem to make N_{≥k} finite for each k. The frozen target expands f(n) and needs only graph, finite-subset, cardinality and logarithm definitions.",
+      "hypotheses": "The threshold property at N_{≥k} extends to every larger graph by restricting to N_{≥k} vertices, then retaining the regular induced subgraph in the full graph.",
+      "nonvacuity": "The class of graphs of each positive order contains the edgeless graph, and the set of guaranteed orders contains 1 and is bounded above by n.",
+      "quantifiers": "For each admissible n the target tests every graph of that order. A vertex set and its degree can depend on the graph.",
+      "scope_and_credit": "The inverse function is the at-least-order quantity from §1, attributed there to Erdős, Fajtlowicz and Staton. Relabeling vertices by Fin n preserves the guarantee.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the denominator would vanish. Requiring N at least 2 discards only finitely many indices and preserves divergence.",
+      "clause": "positive-infinite-limit",
+      "conclusion": "The frozen target asserts the affirmative divergence in Q1. It expresses the ratio condition as the equivalent eventual bound f(n) > C log n using graph witnesses.",
+      "definitions": "The source ratio uses the guaranteed order f(n) and a fixed logarithmic scale. The Lean expansion uses the natural logarithm Real.log.",
+      "dependencies": "Every fixed logarithm base greater than one rescales the ratio by a constant positive factor. The expansion uses positivity of the logarithm and the finite integer guarantee.",
+      "hypotheses": "The positive tail begins at some N at least 2. For n at least N the real logarithm of n is positive, so multiplying by it preserves the strict order.",
+      "nonvacuity": "The threshold C ranges over arbitrarily large positive reals, and for each natural N the indices n at least N form an infinite tail.",
+      "quantifiers": "Positive-infinite divergence means every real threshold is exceeded eventually. Checking every positive real C is cofinal among real thresholds.",
+      "scope_and_credit": "The source formulation is Q1 on p. 2 of Dyson and McKay’s v3, attributed to Erdős, Fajtlowicz and Staton. Theorem 1.1 supplies an upper bound on f(n).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities include n = N and permit N = 2. Negative orders are excluded by the graph interpretation and the threshold.",
+      "clause": "uniform-tail",
+      "conclusion": "For a fixed C, the single N works for every subsequent natural order and every simple undirected graph on that order.",
+      "definitions": "Fin n is a vertex set with n elements. Every finite simple undirected graph on n vertices transports along a bijection to a SimpleGraph on Fin n.",
+      "dependencies": "Graph transport preserves adjacency, induced subgraph membership, all internal neighbor counts and the cardinality of the selected subset.",
+      "hypotheses": "The assumptions C > 0, N at least 2 and n at least N reproduce the stated eventual-threshold formulation. They allow exactly the stated integers through natural-number indexing.",
+      "nonvacuity": "Each tail contains its initial index N and all larger naturals, and each such index admits edgeless and complete graphs.",
+      "quantifiers": "Choose N after C and before both n and G. The subset S and the degree d are chosen after both n and G.",
+      "scope_and_credit": "The uniform eventual tail is the expansion of the printed Q1. The separate comparison with the diagonal Ramsey inverse t(n) is stated as Q2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural number d can be zero, as for an independent set. A complete induced graph also qualifies with degree one less than its order.",
+      "clause": "induced-regularity",
+      "conclusion": "The internal neighbor count of every selected vertex equals d. Degrees can vary between witnesses, and the chosen vertex set may induce a disconnected graph.",
+      "definitions": "A Finset of Fin n specifies a subset of the full vertex set. Its filter by adjacency with v lists precisely the neighbors of v in the induced graph.",
+      "dependencies": "The target uses finite-set filtering and cardinality from Mathlib, with the classical decision of adjacency used for filtering and no assumption about the input graph.",
+      "hypotheses": "SimpleGraph gives symmetric loopless adjacency. The filter uses the original adjacency on pairs of selected vertices, implementing the induced requirement.",
+      "nonvacuity": "The strict size inequality excludes an empty subset on the specified tail. For a nonempty subset the degree equality is tested at its vertices.",
+      "quantifiers": "For each input graph the target chooses one vertex set and one common degree. The same degree then applies to every member of that set.",
+      "scope_and_credit": "This uses regular induced subgraphs as in §§1 and 2, with the two extreme regular degrees permitted on p. 3. The connected-subgraph classification in §4 has a separate purpose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If C log n is an integer, equality is excluded. The same formula also compares an integer cardinality with a nonintegral threshold.",
+      "clause": "strict-order-bound",
+      "conclusion": "The inequality is strict and puts C log n below the witness cardinality. This gives the strict eventual ratio bound in Q1.",
+      "definitions": "S.card counts the selected vertices. It is cast to the reals to compare with the real product C times the natural logarithm of n.",
+      "dependencies": "The correspondence uses the natural-to-real cardinality cast, order on the reals and the guaranteed-order interpretation of f(n).",
+      "hypotheses": "With C positive and n at least 2, the product C log n is positive. There are no divisibility or prescribed-order restrictions on the witness.",
+      "nonvacuity": "Since C log n is positive, an empty selection cannot satisfy the inequality. A universal assertion over vertices of an empty set cannot supply a witness.",
+      "quantifiers": "The size bound concerns the same existentially chosen S whose vertices share a common induced degree. It is required for every graph in the tail.",
+      "scope_and_credit": "The condition concerns guaranteed order in arbitrary graphs from §1, Q1. The finite cases and exact-order constructions in v3 address other questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7213cda5f426b1cf3e0e7952fb0296f34a72c266930dd3ed35dc7f39ce8e337c",
+  "repository": "lean4human/L4H-20261210-063545-F615-RegularInducedSubgraphsSuperlogarithmicGrowth",
+  "reviewer_operation": "site-review-qN82QvUjzqp4WIu-TnkkFbZbCyVN3Ba4foyzkKpaMms",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The freeze covers the full affirmative assertion of Q1 in §1, pp. 1–2. The at-least-order guarantee is persistent under increasing graph order, and its inverse is exactly the maximum guaranteed induced regular order at fixed n. Positivity of log n for n at least 2 converts divergence of the ratio into a strict real threshold, uniformly over all sufficiently large orders and their graphs. Relabeling and counting internal neighbors recover the full induced-regular witness, including degree zero and disconnected cases. Page 2 explicitly lists Q1 as open and identifies Q2 separately. Theorem 1.1 bounds f(n) from above, and the cycle–clique result has a different domain and exact-order conclusion.",
+  "source_digest": "52f40b02ddcb2aefe92b6d53f02a83e356dc8b2a3e2a1400b954635bf10c212c",
+  "target_id": "proposition"
+}
