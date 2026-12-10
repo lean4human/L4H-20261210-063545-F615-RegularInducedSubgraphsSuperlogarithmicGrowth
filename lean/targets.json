@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063545-F615-RegularInducedSubgraphsSuperlogarithmicGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $f(n)$ be the largest integer $k$ such that every graph on $n$ vertices contains a regular induced subgraph on at least $k$ vertices. Does the following limit hold?\n$$\n\\lim_{n\\to\\infty}\\frac{f(n)}{\\log n}=+\\infty\n$$\n\nEquivalently, for every real $C>0$, does there exist an integer $N\\ge 2$ such that for every integer $n\\ge N$ and every graph $G$ on $n$ vertices, there is a subset $S\\subseteq V(G)$ for which $G[S]$ is regular and $|S|>C\\log n$?",
+          "title": "Superlogarithmic order of regular induced subgraphs (Dyson–McKay Q1)",
+          "value": "Diagonal Ramsey theory guarantees a clique or independent set of logarithmic order. Q1 asks whether allowing any common degree improves the guaranteed order beyond every constant multiple of that scale."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $f(n)$ 为使得每个 $n$ 顶点图都含有至少 $k$ 个顶点的正则诱导子图的最大整数 $k$。下列极限是否成立？\n$$\n\\lim_{n\\to\\infty}\\frac{f(n)}{\\log n}=+\\infty\n$$\n\n等价地，是否对每个实数 $C>0$，都存在整数 $N\\ge 2$，使得对每个整数 $n\\ge N$ 及每个有 $n$ 个顶点的图 $G$，都存在顶点子集 $S\\subseteq V(G)$，使得 $G[S]$ 正则且 $|S|>C\\log n$？",
+          "title": "正则诱导子图顶点数的超对数增长（Dyson–McKay 问题 Q1）",
+          "value": "对角 Ramsey 理论保证存在对数阶的团或独立集。Q1 追问允许任意共同度数后，所能保证的顶点数是否最终超过该尺度的每个固定倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "S. Fajtlowicz",
+          "W. Staton"
+        ],
+        "locator": "§1, Question Q1, printed and PDF p. 2. The definition of $f(n)$ and the attribution to Erdős, Fajtlowicz and Staton are on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Dyson and McKay attribute the question to Paul Erdős, S. Fajtlowicz and W. Staton, citing references 6–8. Dyson and McKay's Theorem 1.1 gives a quadratic lower bound for $N_{\\ge k}$, which bounds $f(n)$ from above.",
+        "revision": "ba18b990fd10b0ff6deadc5257aab238bff9c362",
+        "sha256": "52f40b02ddcb2aefe92b6d53f02a83e356dc8b2a3e2a1400b954635bf10c212c"
+      },
+      "state": "preparing",
+      "target_digest": "d86e5de4cbf99a458e32896ba5eafb0084f3c101fb91c2be4872f1a4255ae674"
+    }
+  }
 }
